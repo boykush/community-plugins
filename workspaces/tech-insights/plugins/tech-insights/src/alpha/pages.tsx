@@ -17,21 +17,35 @@ import { compatWrapper } from '@backstage/core-compat-api';
 import { PageBlueprint } from '@backstage/frontend-plugin-api';
 import EmojiObjectsIcon from '@material-ui/icons/EmojiObjects';
 import { rootRouteRef } from '../routes';
+import { z } from 'zod';
 
 /**
  * Page extension that displays the Tech Insights scorecards overview page.
  *
  * @alpha
  */
-export const techInsightsScorecardPage = PageBlueprint.make({
-  params: {
-    path: '/tech-insights',
-    title: 'Tech Insights',
-    icon: <EmojiObjectsIcon />,
-    routeRef: rootRouteRef,
-    loader: () =>
-      import('../components/ScorecardsPage').then(m =>
-        compatWrapper(<m.ScorecardsPage />),
-      ),
+export const techInsightsScorecardPage = PageBlueprint.makeWithOverrides({
+  configSchema: {
+    badge: z.boolean().optional(),
+    dense: z.boolean().optional(),
+    pageSize: z.number().int().positive().optional(),
+  },
+  factory(originalFactory, { config }) {
+    return originalFactory({
+      path: '/tech-insights',
+      title: 'Tech Insights',
+      icon: <EmojiObjectsIcon />,
+      routeRef: rootRouteRef,
+      loader: () =>
+        import('../components/ScorecardsPage').then(m =>
+          compatWrapper(
+            <m.ScorecardsPage
+              badge={config.badge}
+              dense={config.dense}
+              pageSize={config.pageSize}
+            />,
+          ),
+        ),
+    });
   },
 });

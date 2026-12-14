@@ -195,15 +195,19 @@ const techInsightsPlugin: OverridableFrontendPlugin<
       };
     }>;
     'page:tech-insights': OverridableExtensionDefinition<{
-      kind: 'page';
-      name: undefined;
       config: {
+        badge: boolean | undefined;
+        dense: boolean | undefined;
+        pageSize: number | undefined;
         path: string | undefined;
         title: string | undefined;
       };
       configInput: {
-        path?: string | undefined;
-        title?: string | undefined;
+        badge?: boolean | undefined;
+        dense?: boolean | undefined;
+        pageSize?: number | undefined;
+        path?: string | undefined | undefined;
+        title?: string | undefined | undefined;
       };
       output:
         | ExtensionDataRef<JSX_2.Element, 'core.reactElement', {}>
@@ -261,6 +265,8 @@ const techInsightsPlugin: OverridableFrontendPlugin<
           }
         >;
       };
+      kind: 'page';
+      name: undefined;
       params: {
         path: string;
         title?: string;

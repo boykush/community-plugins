@@ -55,11 +55,17 @@ const sortByCheckResults = (
   return bTotal - aTotal; // More total checks first
 };
 
-export const ScorecardsPage = (props: { badge?: boolean; dense?: boolean }) => {
+export const ScorecardsPage = (props: {
+  badge?: boolean;
+  dense?: boolean;
+  pageSize?: number;
+}) => {
   const api = useApi(techInsightsApiRef);
   const [filterSelectedChecks, setFilterSelectedChecks] = useState<Check[]>([]);
   const [filterWithResults, setFilterWithResults] = useState<boolean>(true);
   const [filterFailedChecks, setFilterFailedChecks] = useState<boolean>(false);
+  const defaultPageSizeOptions = props.badge ? [15, 30, 100] : [5, 10, 20];
+  const pageSize = props.pageSize ?? defaultPageSizeOptions[0];
   const tableOptions: TableOptions = {
     exportAllData: true,
     exportMenu: [
@@ -68,8 +74,10 @@ export const ScorecardsPage = (props: { badge?: boolean; dense?: boolean }) => {
         exportFunc: (cols, datas) => exportCsv(cols, datas, 'tech-insights'),
       },
     ],
-    pageSize: props.badge ? 15 : 5,
-    pageSizeOptions: props.badge ? [15, 30, 100] : [5, 10, 20],
+    pageSize,
+    pageSizeOptions: [...new Set([...defaultPageSizeOptions, pageSize])].sort(
+      (a, b) => a - b,
+    ),
     padding: `${props.dense ? 'dense' : 'default'}`,
     thirdSortClick: false,
   };

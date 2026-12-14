@@ -65,6 +65,7 @@ export const techInsightsPlugin: BackstagePlugin<
 export const TechInsightsScorecardPage: (props: {
   badge?: boolean;
   dense?: boolean;
+  pageSize?: number;
 }) => JSX_2.Element;
 
 // (No @packageDocumentation comment for this package)

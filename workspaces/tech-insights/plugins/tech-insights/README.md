@@ -97,6 +97,20 @@ app:
     - entity-content:tech-insights/scorecards-content: false
 ```
 
+#### Configuring the Tech Insights page via app-config
+
+The scorecards overview page at `/tech-insights` is provided by the `page:tech-insights` extension. It shows checks as a list by default; set `badge` to show them as a badge, `dense` for a condensed table, and `pageSize` for the number of rows per page (5 by default, 15 with `badge`):
+
+```yaml
+app:
+  extensions:
+    - page:tech-insights:
+        config:
+          badge: true
+          dense: true
+          pageSize: 50
+```
+
 #### Configuring the Tech Insights overview card via app-config
 
 A scorecards overview card is also auto-registered on entity overview pages via the `entity-card:tech-insights/scorecards` extension. To disable it:
